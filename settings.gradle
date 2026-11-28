@@ -9,7 +9,7 @@ pluginManagement {
 }
 
 plugins {
-    // Lets Gradle download the Java 16 toolchain that ForgeGradle needs for Minecraft 1.17.1
+    // Lets Gradle download the exact Java toolchain that ForgeGradle needs for the Minecraft version
     id 'org.gradle.toolchains.foojay-resolver-convention' version '0.8.0'
 }
 

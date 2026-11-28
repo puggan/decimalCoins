@@ -8,10 +8,10 @@ import net.minecraft.world.item.Item;
 import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.api.distmarker.OnlyIn;
 import net.minecraftforge.client.event.ModelRegistryEvent;
-import net.minecraftforge.client.model.ModelLoader;
+import net.minecraftforge.client.model.ForgeModelBakery;
 import net.minecraftforge.eventbus.api.IEventBus;
 import net.minecraftforge.fml.event.config.ModConfigEvent;
-import net.minecraftforge.fmllegacy.RegistryObject;
+import net.minecraftforge.registries.RegistryObject;
 
 /**
  * Switches the coin item models between the arabic (default), blank and roman variants, per the server config.
@@ -31,7 +31,7 @@ public class ClientModels {
         for (RegistryObject<Item> e : DecimalCoins.ITEMS.getEntries()) {
             for (String m : modes) {
                 ResourceLocation location = new ResourceLocation(DecimalCoins.MOD_ID, e.getId().getPath() + "_" + m);
-                ModelLoader.addSpecialModel(new ModelResourceLocation(location, "inventory"));
+                ForgeModelBakery.addSpecialModel(new ModelResourceLocation(location, "inventory"));
             }
         }
     }
