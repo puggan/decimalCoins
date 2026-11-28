@@ -7,7 +7,7 @@
     }
   ],
   "result": {
-    "item": "decimal_coins:coin_1",
+    "id": "decimal_coins:coin_1",
     "count": 5
   }
 }
