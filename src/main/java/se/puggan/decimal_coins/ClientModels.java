@@ -1,58 +1,60 @@
 package se.puggan.decimal_coins;
 
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.renderer.ItemModelMesher;
-import net.minecraft.client.renderer.model.ModelResourceLocation;
-import net.minecraft.item.Item;
-import net.minecraft.util.ResourceLocation;
+import net.minecraft.client.renderer.ItemModelShaper;
+import net.minecraft.client.resources.model.ModelResourceLocation;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.world.item.Item;
 import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.api.distmarker.OnlyIn;
+import net.minecraftforge.client.event.ModelRegistryEvent;
 import net.minecraftforge.client.model.ModelLoader;
-import net.minecraftforge.event.RegistryEvent;
-import net.minecraftforge.eventbus.api.GenericEvent;
-import net.minecraftforge.fml.RegistryObject;
-import net.minecraftforge.fml.common.Mod;
-import net.minecraftforge.fml.config.ModConfig;
-import net.minecraftforge.fml.javafmlmod.FMLJavaModLoadingContext;
+import net.minecraftforge.eventbus.api.IEventBus;
+import net.minecraftforge.fml.event.config.ModConfigEvent;
+import net.minecraftforge.fmllegacy.RegistryObject;
 
+/**
+ * Switches the coin item models between the arabic (default), blank and roman variants, per the server config.
+ */
 @OnlyIn(Dist.CLIENT)
-@Mod.EventBusSubscriber(Dist.CLIENT)
 public class ClientModels {
     private static String lastMode = ServerConfig.ARABIC;
 
-    static {
-        FMLJavaModLoadingContext.get().getModEventBus().addGenericListener(Item.class, ClientModels::changeModels);
-        FMLJavaModLoadingContext.get().getModEventBus().addListener(ClientModels::configLoaded);
+    public static void register(IEventBus modEventBus) {
+        modEventBus.addListener(ClientModels::registerModels);
+        modEventBus.addListener(ClientModels::configLoaded);
     }
 
-    static public void changeModels(RegistryEvent.Register<Item> event) {
-        String[] modes = {"blank", "roman"};
-        for(RegistryObject<Item> e : DecimalCoins.ITEMS.getEntries()) {
-            for(String m : modes) {
+    /** The blank and roman models are not referenced by any item, so they must be loaded explicitly. */
+    static void registerModels(ModelRegistryEvent event) {
+        String[] modes = {ServerConfig.BLANK, ServerConfig.ROMAN};
+        for (RegistryObject<Item> e : DecimalCoins.ITEMS.getEntries()) {
+            for (String m : modes) {
                 ResourceLocation location = new ResourceLocation(DecimalCoins.MOD_ID, e.getId().getPath() + "_" + m);
                 ModelLoader.addSpecialModel(new ModelResourceLocation(location, "inventory"));
             }
         }
     }
 
-    static public void setModelTheme(String mode) {
-        if(lastMode.equals(mode)) {
+    public static void setModelTheme(String mode) {
+        if (lastMode.equals(mode)) {
             return;
         }
-
-        ItemModelMesher itemModelMesher = Minecraft.getInstance().getItemRenderer().getItemModelMesher();
-
-        for(RegistryObject<Item> e : DecimalCoins.ITEMS.getEntries()) {
-            if(mode.equals("blank") || mode.equals("roman")) {
+        lastMode = mode;
+        ItemModelShaper itemModelShaper = Minecraft.getInstance().getItemRenderer().getItemModelShaper();
+        for (RegistryObject<Item> e : DecimalCoins.ITEMS.getEntries()) {
+            if (mode.equals(ServerConfig.BLANK) || mode.equals(ServerConfig.ROMAN)) {
                 ResourceLocation modelLocation = new ResourceLocation(DecimalCoins.MOD_ID, e.getId().getPath() + "_" + mode);
-                itemModelMesher.register(e.get(), new ModelResourceLocation(modelLocation, "inventory"));
+                itemModelShaper.register(e.get(), new ModelResourceLocation(modelLocation, "inventory"));
             } else {
-                itemModelMesher.register(e.get(), new ModelResourceLocation(e.getId(), "inventory"));
+                itemModelShaper.register(e.get(), new ModelResourceLocation(e.getId(), "inventory"));
             }
         }
     }
 
-    static public void configLoaded(ModConfig.ModConfigEvent event) {
-        setModelTheme(ServerConfig.modeConfig.get());
+    static void configLoaded(ModConfigEvent event) {
+        if (event.getConfig().getSpec() == ServerConfig.SPEC) {
+            setModelTheme(ServerConfig.modeConfig.get());
+        }
     }
 }

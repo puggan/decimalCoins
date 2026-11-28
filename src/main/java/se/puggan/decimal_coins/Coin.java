@@ -1,15 +1,13 @@
 package se.puggan.decimal_coins;
 
-import net.minecraft.item.Item;
-import net.minecraft.item.ItemGroup;
+import net.minecraft.world.item.CreativeModeTab;
+import net.minecraft.world.item.Item;
 
 public class Coin extends Item {
-    static Properties CoinProperties() {
-        Properties p = (new Properties());
-        p = p.group(ItemGroup.MISC);
-        p.maxStackSize(50);
-        return p;
+    static Item.Properties CoinProperties() {
+        return new Item.Properties().tab(CreativeModeTab.TAB_MISC).stacksTo(50);
     }
+
     public Coin() {
         super(CoinProperties());
     }
