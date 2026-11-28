@@ -1,14 +1,14 @@
 package se.puggan.decimal_coins;
 
-import net.minecraft.item.Item;
+import net.minecraft.resources.ResourceKey;
+import net.minecraft.world.item.Item;
 
 public class Coin extends Item {
-    static Item.Settings CoinProperties() {
-        Item.Settings p = (new Item.Settings());
-        p = p.maxCount(50);
-        return p;
+    static Item.Properties CoinProperties(ResourceKey<Item> key) {
+        return new Item.Properties().stacksTo(50).setId(key);
     }
-    public Coin() {
-        super(CoinProperties());
+
+    public Coin(ResourceKey<Item> key) {
+        super(CoinProperties(key));
     }
 }
