@@ -12,3 +12,7 @@ Coins on the ground:
 
 Crafting coins:
 ![Crafting coins](screenshoots/crafting_coins.png)
+
+## Download
+* CurseForge: https://www.curseforge.com/minecraft/mc-mods/decimal-coins
+* Modrinth: https://modrinth.com/mod/decimal-coins
