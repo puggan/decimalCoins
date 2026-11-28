@@ -30,6 +30,6 @@
 		"fabricloader": ">=${loader_version}",
 		"fabric-api": "*",
 		"minecraft": "${minecraft_dependency}",
-		"java": ">=21"
+		"java": ">=25"
 	}
 }

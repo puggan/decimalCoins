@@ -1,7 +1,7 @@
 package se.puggan.decimal_coins;
 
 import net.fabricmc.api.ModInitializer;
-import net.fabricmc.fabric.api.itemgroup.v1.ItemGroupEvents;
+import net.fabricmc.fabric.api.creativetab.v1.CreativeModeTabEvents;
 import net.minecraft.core.Registry;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
@@ -22,7 +22,7 @@ public class DecimalCoins implements ModInitializer {
             ResourceKey<Item> key = ResourceKey.create(Registries.ITEM, id);
             Coin coin = new Coin(key);
             Registry.register(BuiltInRegistries.ITEM, key, coin);
-            ItemGroupEvents.modifyEntriesEvent(CreativeModeTabs.TOOLS_AND_UTILITIES).register(content -> {
+            CreativeModeTabEvents.modifyOutputEvent(CreativeModeTabs.TOOLS_AND_UTILITIES).register(content -> {
                 content.accept(coin);
             });
         }
