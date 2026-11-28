@@ -1,6 +1,8 @@
 package se.puggan.decimal_coins;
 
+import net.minecraft.world.item.CreativeModeTabs;
 import net.minecraft.world.item.Item;
+import net.minecraftforge.event.CreativeModeTabEvent;
 import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.eventbus.api.IEventBus;
 import net.minecraftforge.fml.ModLoadingContext;
@@ -25,10 +27,17 @@ public class DecimalCoins {
 
         IEventBus modEventBus = FMLJavaModLoadingContext.get().getModEventBus();
         ITEMS.register(modEventBus);
+        modEventBus.addListener(DecimalCoins::addToCreativeTab);
         ModLoadingContext.get().registerConfig(ModConfig.Type.SERVER, ServerConfig.SPEC);
 
         if (FMLEnvironment.dist == Dist.CLIENT) {
             ClientModels.register(modEventBus);
+        }
+    }
+
+    private static void addToCreativeTab(CreativeModeTabEvent.BuildContents event) {
+        if (event.getTab() == CreativeModeTabs.TOOLS_AND_UTILITIES) {
+            ITEMS.getEntries().forEach(event::accept);
         }
     }
 }

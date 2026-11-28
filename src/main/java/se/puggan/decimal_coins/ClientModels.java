@@ -7,8 +7,7 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.Item;
 import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.api.distmarker.OnlyIn;
-import net.minecraftforge.client.event.ModelRegistryEvent;
-import net.minecraftforge.client.model.ForgeModelBakery;
+import net.minecraftforge.client.event.ModelEvent;
 import net.minecraftforge.eventbus.api.IEventBus;
 import net.minecraftforge.fml.event.config.ModConfigEvent;
 import net.minecraftforge.registries.RegistryObject;
@@ -26,12 +25,12 @@ public class ClientModels {
     }
 
     /** The blank and roman models are not referenced by any item, so they must be loaded explicitly. */
-    static void registerModels(ModelRegistryEvent event) {
+    static void registerModels(ModelEvent.RegisterAdditional event) {
         String[] modes = {ServerConfig.BLANK, ServerConfig.ROMAN};
         for (RegistryObject<Item> e : DecimalCoins.ITEMS.getEntries()) {
             for (String m : modes) {
                 ResourceLocation location = new ResourceLocation(DecimalCoins.MOD_ID, e.getId().getPath() + "_" + m);
-                ForgeModelBakery.addSpecialModel(new ModelResourceLocation(location, "inventory"));
+                event.register(new ModelResourceLocation(location, "inventory"));
             }
         }
     }

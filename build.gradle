@@ -46,7 +46,7 @@ dependencies {
 
 tasks.withType(JavaCompile).configureEach {
     options.encoding = 'UTF-8'
-    // Minecraft 1.18.2 runs on Java 17
+    // Minecraft 1.19.4 runs on Java 17
     options.release = 17
 }
 
