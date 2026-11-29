@@ -46,8 +46,8 @@ dependencies {
 
 tasks.withType(JavaCompile).configureEach {
     options.encoding = 'UTF-8'
-    // Minecraft 1.20.1 runs on Java 17. Built against Forge 47.1.3, which NeoForge 1.20.1 is compatible with
-    options.release = 17
+    // Minecraft 1.20.6 runs on Java 21
+    options.release = 21
 }
 
 jar {
@@ -72,7 +72,7 @@ processResources {
     }
 }
 
-jar.finalizedBy('reobfJar')
+// Forge 1.20.6+ runs with the official names, so there is no reobfJar step
 
 publishing {
     publications {
