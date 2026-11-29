@@ -1,7 +1,7 @@
 plugins {
-    id 'eclipse'
+    id 'java'
     id 'maven-publish'
-    id 'net.minecraftforge.gradle' version '[6.0,6.1)'
+    id 'net.minecraftforge.gradle' version '[7.0.3,8)'
 }
 
 version = mc_version + '-' + mod_version
@@ -11,43 +11,39 @@ base {
     archivesName = 'decimalCoins-forge'
 }
 
+// Minecraft 1.21.11 runs on Java 21
+java.toolchain.languageVersion = JavaLanguageVersion.of(21)
+
 minecraft {
     mappings channel: 'official', version: mc_version
+    // src/main/resources/META-INF/accesstransformer.cfg
+    accessTransformer = true
 
     runs {
-        client {
-            workingDirectory project.file('run')
-            property 'forge.logging.console.level', 'info'
-            mods {
-                decimal_coins {
-                    source sourceSets.main
-                }
-            }
+        configureEach {
+            workingDir = layout.projectDirectory.dir('run')
         }
-
-        server {
-            workingDirectory project.file('run')
-            property 'forge.logging.console.level', 'info'
-            mods {
-                decimal_coins {
-                    source sourceSets.main
-                }
-            }
+        register('client')
+        register('server') {
+            args '--nogui'
         }
     }
 }
 
 repositories {
+    minecraft.mavenizer(it)
+    maven fg.forgeMaven
+    maven fg.minecraftLibsMaven
+    mavenCentral()
 }
 
 dependencies {
-    minecraft 'net.minecraftforge:forge:' + mc_version + '-' + forge_version
+    implementation minecraft.dependency('net.minecraftforge:forge:' + mc_version + '-' + forge_version)
+    annotationProcessor 'net.minecraftforge:eventbus-validator:7.0.5'
 }
 
 tasks.withType(JavaCompile).configureEach {
     options.encoding = 'UTF-8'
-    // Minecraft 1.20.6 runs on Java 21
-    options.release = 21
 }
 
 jar {
@@ -72,12 +68,10 @@ processResources {
     }
 }
 
-// Forge 1.20.6+ runs with the official names, so there is no reobfJar step
-
 publishing {
     publications {
         mavenJava(MavenPublication) {
-            artifact jar
+            from components.java
         }
     }
     repositories {

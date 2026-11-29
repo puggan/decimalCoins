@@ -4,7 +4,7 @@ import net.minecraft.world.item.CreativeModeTabs;
 import net.minecraft.world.item.Item;
 import net.minecraftforge.event.BuildCreativeModeTabContentsEvent;
 import net.minecraftforge.api.distmarker.Dist;
-import net.minecraftforge.eventbus.api.IEventBus;
+import net.minecraftforge.eventbus.api.bus.BusGroup;
 import net.minecraftforge.fml.common.Mod;
 import net.minecraftforge.fml.config.ModConfig;
 import net.minecraftforge.fml.loading.FMLEnvironment;
@@ -21,16 +21,17 @@ public class DecimalCoins {
     public DecimalCoins(FMLJavaModLoadingContext context) {
         int[] values = {1, 5, 10, 20, 100};
         for (int value : values) {
-            ITEMS.register("coin_" + value, Coin::new);
+            String name = "coin_" + value;
+            ITEMS.register(name, () -> new Coin(ITEMS.key(name)));
         }
 
-        IEventBus modEventBus = context.getModEventBus();
-        ITEMS.register(modEventBus);
-        modEventBus.addListener(DecimalCoins::addToCreativeTab);
+        BusGroup modBusGroup = context.getModBusGroup();
+        ITEMS.register(modBusGroup);
+        BuildCreativeModeTabContentsEvent.BUS.addListener(DecimalCoins::addToCreativeTab);
         context.registerConfig(ModConfig.Type.SERVER, ServerConfig.SPEC);
 
         if (FMLEnvironment.dist == Dist.CLIENT) {
-            ClientModels.register(modEventBus);
+            ClientModels.register(modBusGroup);
         }
     }
 

@@ -10,7 +10,7 @@ pluginManagement {
 
 plugins {
     // Lets Gradle download the exact Java toolchain that ForgeGradle needs for the Minecraft version
-    id 'org.gradle.toolchains.foojay-resolver-convention' version '0.8.0'
+    id 'org.gradle.toolchains.foojay-resolver-convention' version '1.0.0'
 }
 
 rootProject.name = 'decimalCoins'
