@@ -11,11 +11,10 @@ base {
     archivesName = 'decimalCoins-forge'
 }
 
-// Minecraft 1.21.11 runs on Java 21
-java.toolchain.languageVersion = JavaLanguageVersion.of(21)
+// Minecraft 26.1.2 runs on Java 25
+java.toolchain.languageVersion = JavaLanguageVersion.of(25)
 
 minecraft {
-    mappings channel: 'official', version: mc_version
     // src/main/resources/META-INF/accesstransformer.cfg
     accessTransformer = true
 
