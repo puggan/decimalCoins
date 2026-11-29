@@ -2,21 +2,11 @@
   "type": "minecraft:crafting_shapeless",
   "group": "decimal_coins:coins",
   "ingredients": [
-    {
-      "item": "decimal_coins:coin_20"
-    },
-    {
-      "item": "decimal_coins:coin_20"
-    },
-    {
-      "item": "decimal_coins:coin_20"
-    },
-    {
-      "item": "decimal_coins:coin_20"
-    },
-    {
-      "item": "decimal_coins:coin_20"
-    }
+    "decimal_coins:coin_20",
+    "decimal_coins:coin_20",
+    "decimal_coins:coin_20",
+    "decimal_coins:coin_20",
+    "decimal_coins:coin_20"
   ],
   "result": {
     "id": "decimal_coins:coin_100"

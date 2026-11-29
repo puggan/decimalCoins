@@ -1,0 +1,26 @@
+{
+  "model": {
+    "type": "minecraft:select",
+    "property": "decimal_coins:theme",
+    "cases": [
+      {
+        "when": "blank",
+        "model": {
+          "type": "minecraft:model",
+          "model": "decimal_coins:item/coin_20_blank"
+        }
+      },
+      {
+        "when": "roman",
+        "model": {
+          "type": "minecraft:model",
+          "model": "decimal_coins:item/coin_20_roman"
+        }
+      }
+    ],
+    "fallback": {
+      "type": "minecraft:model",
+      "model": "decimal_coins:item/coin_20"
+    }
+  }
+}

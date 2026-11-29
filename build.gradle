@@ -11,7 +11,7 @@ base {
     archivesName = 'decimalCoins-neoforge'
 }
 
-// Minecraft 1.20.6 runs on Java 21
+// Minecraft 1.21.11 runs on Java 21
 java.toolchain.languageVersion = JavaLanguageVersion.of(21)
 
 neoForge {

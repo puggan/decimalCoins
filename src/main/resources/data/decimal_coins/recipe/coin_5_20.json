@@ -2,18 +2,10 @@
   "type": "minecraft:crafting_shapeless",
   "group": "decimal_coins:coins",
   "ingredients": [
-    {
-      "item": "decimal_coins:coin_5"
-    },
-    {
-      "item": "decimal_coins:coin_5"
-    },
-    {
-      "item": "decimal_coins:coin_5"
-    },
-    {
-      "item": "decimal_coins:coin_5"
-    }
+    "decimal_coins:coin_5",
+    "decimal_coins:coin_5",
+    "decimal_coins:coin_5",
+    "decimal_coins:coin_5"
   ],
   "result": {
     "id": "decimal_coins:coin_20"

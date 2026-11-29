@@ -21,14 +21,14 @@ public class DecimalCoins {
     public DecimalCoins(IEventBus modEventBus, ModContainer modContainer) {
         int[] values = {1, 5, 10, 20, 100};
         for (int value : values) {
-            ITEMS.register("coin_" + value, Coin::new);
+            ITEMS.register("coin_" + value, Coin::new); // gets the registry id
         }
 
         ITEMS.register(modEventBus);
         modEventBus.addListener(DecimalCoins::addToCreativeTab);
         modContainer.registerConfig(ModConfig.Type.SERVER, ServerConfig.SPEC);
 
-        if (FMLEnvironment.dist == Dist.CLIENT) {
+        if (FMLEnvironment.getDist() == Dist.CLIENT) {
             ClientModels.register(modEventBus);
         }
     }
