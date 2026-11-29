@@ -15,7 +15,7 @@ public class DecimalCoins implements ModInitializer {
         int[] values = {1, 5, 10, 20, 100};
 
         for(int value : values) {
-            Identifier id = new Identifier(MOD_ID, "coin_" + value);
+            Identifier id = Identifier.of(MOD_ID, "coin_" + value);
             Coin coin = new Coin();
             Registry.register(Registries.ITEM, id, coin);
             ItemGroupEvents.modifyEntriesEvent(ItemGroups.TOOLS).register(content -> {
