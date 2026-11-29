@@ -26,7 +26,8 @@ public class DecimalCoins {
 
         ITEMS.register(modEventBus);
         modEventBus.addListener(DecimalCoins::addToCreativeTab);
-        modContainer.registerConfig(ModConfig.Type.SERVER, ServerConfig.SPEC);
+        modContainer.registerConfig(ModConfig.Type.SYNCED, // SERVER before NeoForge 26.3
+                ServerConfig.SPEC);
 
         if (FMLEnvironment.getDist() == Dist.CLIENT) {
             ClientModels.register(modEventBus);
