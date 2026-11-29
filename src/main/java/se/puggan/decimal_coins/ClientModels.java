@@ -29,10 +29,18 @@ public class ClientModels {
         String[] modes = {ServerConfig.BLANK, ServerConfig.ROMAN};
         for (DeferredHolder<Item, ? extends Item> e : DecimalCoins.ITEMS.getEntries()) {
             for (String m : modes) {
-                ResourceLocation location = new ResourceLocation(DecimalCoins.MOD_ID, e.getId().getPath() + "_" + m);
-                event.register(new ModelResourceLocation(location, "inventory"));
+                event.register(themeModel(e.getId(), m));
             }
         }
+    }
+
+    /**
+     * NeoForge loads an additional (standalone) model straight from its id, so it points at
+     * models/item/coin_X_mode.json. The same key is used when the model is assigned to the item.
+     */
+    private static ModelResourceLocation themeModel(ResourceLocation itemId, String mode) {
+        return ModelResourceLocation.standalone(
+                ResourceLocation.fromNamespaceAndPath(DecimalCoins.MOD_ID, "item/" + itemId.getPath() + "_" + mode));
     }
 
     public static void setModelTheme(String mode) {
@@ -43,10 +51,9 @@ public class ClientModels {
         ItemModelShaper itemModelShaper = Minecraft.getInstance().getItemRenderer().getItemModelShaper();
         for (DeferredHolder<Item, ? extends Item> e : DecimalCoins.ITEMS.getEntries()) {
             if (mode.equals(ServerConfig.BLANK) || mode.equals(ServerConfig.ROMAN)) {
-                ResourceLocation modelLocation = new ResourceLocation(DecimalCoins.MOD_ID, e.getId().getPath() + "_" + mode);
-                itemModelShaper.register(e.get(), new ModelResourceLocation(modelLocation, "inventory"));
+                itemModelShaper.register(e.get(), themeModel(e.getId(), mode));
             } else {
-                itemModelShaper.register(e.get(), new ModelResourceLocation(e.getId(), "inventory"));
+                itemModelShaper.register(e.get(), ModelResourceLocation.inventory(e.getId()));
             }
         }
     }
