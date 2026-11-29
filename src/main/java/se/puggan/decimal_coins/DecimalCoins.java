@@ -5,7 +5,7 @@ import net.fabricmc.fabric.api.itemgroup.v1.ItemGroupEvents;
 import net.minecraft.core.Registry;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
-import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.item.CreativeModeTabs;
 import net.minecraft.world.item.Item;
@@ -18,7 +18,7 @@ public class DecimalCoins implements ModInitializer {
         int[] values = {1, 5, 10, 20, 100};
 
         for(int value : values) {
-            Identifier id = Identifier.fromNamespaceAndPath(MOD_ID, "coin_" + value);
+            ResourceLocation id = ResourceLocation.fromNamespaceAndPath(MOD_ID, "coin_" + value);
             ResourceKey<Item> key = ResourceKey.create(Registries.ITEM, id);
             Coin coin = new Coin(key);
             Registry.register(BuiltInRegistries.ITEM, key, coin);
