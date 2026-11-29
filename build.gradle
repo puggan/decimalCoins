@@ -1,53 +1,41 @@
 plugins {
-    id 'eclipse'
+    id 'java-library'
     id 'maven-publish'
-    id 'net.minecraftforge.gradle' version '[6.0,6.1)'
+    id 'net.neoforged.moddev' version '2.0.149'
 }
 
 version = mc_version + '-' + mod_version
 group = 'se.puggan.decimal_coins'
 
 base {
-    archivesName = 'decimalCoins-forge'
+    archivesName = 'decimalCoins-neoforge'
 }
 
-minecraft {
-    mappings channel: 'official', version: mc_version
+// Minecraft 1.20.6 runs on Java 21
+java.toolchain.languageVersion = JavaLanguageVersion.of(21)
+
+neoForge {
+    version = project.neo_version
 
     runs {
         client {
-            workingDirectory project.file('run')
-            property 'forge.logging.console.level', 'info'
-            mods {
-                decimal_coins {
-                    source sourceSets.main
-                }
-            }
+            client()
         }
-
         server {
-            workingDirectory project.file('run')
-            property 'forge.logging.console.level', 'info'
-            mods {
-                decimal_coins {
-                    source sourceSets.main
-                }
-            }
+            server()
+            programArgument '--nogui'
+        }
+    }
+
+    mods {
+        decimal_coins {
+            sourceSet(sourceSets.main)
         }
     }
 }
 
-repositories {
-}
-
-dependencies {
-    minecraft 'net.minecraftforge:forge:' + mc_version + '-' + forge_version
-}
-
 tasks.withType(JavaCompile).configureEach {
     options.encoding = 'UTF-8'
-    // Minecraft 1.20.6 runs on Java 21
-    options.release = 21
 }
 
 jar {
@@ -65,19 +53,17 @@ jar {
 }
 
 processResources {
-    def props = [mc_version: mc_version, mc_major_version: mc_major_version, mod_version: mod_version, forge_major_version: forge_major_version]
+    def props = [mc_version: mc_version, mc_range: mc_range, mc_major_version: mc_major_version, mod_version: mod_version, neo_range: neo_range]
     inputs.properties props
-    filesMatching('META-INF/mods.toml') {
+    filesMatching('META-INF/neoforge.mods.toml') {
         expand props
     }
 }
 
-// Forge 1.20.6+ runs with the official names, so there is no reobfJar step
-
 publishing {
     publications {
         mavenJava(MavenPublication) {
-            artifact jar
+            from components.java
         }
     }
     repositories {
