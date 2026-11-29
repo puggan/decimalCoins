@@ -22,8 +22,8 @@ license="MIT"
     # A URL to query for updates for this mod. See the JSON update specification <here>
         # A URL for the "homepage" for this mod, displayed in the mod UI
     displayURL="https://github.com/puggan/decimalCoins" #optional
-    # A file name (in the root of the mod JAR) containing a logo for display
-    logoFile="logo.png"
+    # A square icon (in the root of the mod JAR) for the mod list
+    iconFile="logo.png"
     # A text field displayed in the mod UI
     credits="Made my Puggan" #optional
     # A text field displayed in the mod UI
