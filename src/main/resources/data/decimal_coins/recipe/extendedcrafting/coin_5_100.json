@@ -1,0 +1,75 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "extendedcrafting"
+    }
+  ],
+  "type": "extendedcrafting:shapeless_table",
+  "ingredients": [
+    {
+      "item": "decimal_coins:coin_5"
+    },
+    {
+      "item": "decimal_coins:coin_5"
+    },
+    {
+      "item": "decimal_coins:coin_5"
+    },
+    {
+      "item": "decimal_coins:coin_5"
+    },
+    {
+      "item": "decimal_coins:coin_5"
+    },
+    {
+      "item": "decimal_coins:coin_5"
+    },
+    {
+      "item": "decimal_coins:coin_5"
+    },
+    {
+      "item": "decimal_coins:coin_5"
+    },
+    {
+      "item": "decimal_coins:coin_5"
+    },
+    {
+      "item": "decimal_coins:coin_5"
+    },
+    {
+      "item": "decimal_coins:coin_5"
+    },
+    {
+      "item": "decimal_coins:coin_5"
+    },
+    {
+      "item": "decimal_coins:coin_5"
+    },
+    {
+      "item": "decimal_coins:coin_5"
+    },
+    {
+      "item": "decimal_coins:coin_5"
+    },
+    {
+      "item": "decimal_coins:coin_5"
+    },
+    {
+      "item": "decimal_coins:coin_5"
+    },
+    {
+      "item": "decimal_coins:coin_5"
+    },
+    {
+      "item": "decimal_coins:coin_5"
+    },
+    {
+      "item": "decimal_coins:coin_5"
+    }
+  ],
+  "result": {
+    "id": "decimal_coins:coin_100",
+    "count": 1
+  }
+}

@@ -1,0 +1,82 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "avaritia"
+    },
+    {
+      "type": "neoforge:not",
+      "value": {
+        "type": "neoforge:item_exists",
+        "item": "avaritia:sculk_crafting_table"
+      }
+    }
+  ],
+  "type": "avaritia:extreme_shapeless",
+  "ingredients": [
+    {
+      "item": "decimal_coins:coin_1"
+    },
+    {
+      "item": "decimal_coins:coin_1"
+    },
+    {
+      "item": "decimal_coins:coin_1"
+    },
+    {
+      "item": "decimal_coins:coin_1"
+    },
+    {
+      "item": "decimal_coins:coin_1"
+    },
+    {
+      "item": "decimal_coins:coin_1"
+    },
+    {
+      "item": "decimal_coins:coin_1"
+    },
+    {
+      "item": "decimal_coins:coin_1"
+    },
+    {
+      "item": "decimal_coins:coin_1"
+    },
+    {
+      "item": "decimal_coins:coin_1"
+    },
+    {
+      "item": "decimal_coins:coin_1"
+    },
+    {
+      "item": "decimal_coins:coin_1"
+    },
+    {
+      "item": "decimal_coins:coin_1"
+    },
+    {
+      "item": "decimal_coins:coin_1"
+    },
+    {
+      "item": "decimal_coins:coin_1"
+    },
+    {
+      "item": "decimal_coins:coin_1"
+    },
+    {
+      "item": "decimal_coins:coin_1"
+    },
+    {
+      "item": "decimal_coins:coin_1"
+    },
+    {
+      "item": "decimal_coins:coin_1"
+    },
+    {
+      "item": "decimal_coins:coin_1"
+    }
+  ],
+  "result": {
+    "id": "decimal_coins:coin_20",
+    "count": 1
+  }
+}
