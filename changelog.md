@@ -2,6 +2,7 @@
 
 ## v1.4.0
 * New setting split_recipes, for five more ways to split a coin: 10 into 10 one-coins, 20 into 20 one-coins, 20 into 4 five-coins, 100 into 20 five-coins and 100 into 10 ten-coins. They share their input with the normal splits: a mod that lets you choose between recipes, like Polymorph, lets you pick which one you get. NEVER, ALWAYS, or IF_POLYMORPH (the default: only when Polymorph is installed). In config/decimal_coins.json.
+* Bigger crafting tables (Re:Avaritia, 5x5 and up) get four more ways to merge coins: 10 one-coins into a ten, 20 one-coins into a twenty, 20 five-coins into a hundred and 10 ten-coins into a hundred. They only load when that mod is installed.
 * The coin_model setting (arabic, blank or roman coins) now works on Fabric/Quilt too, per world in serverconfig/decimal_coins.json. The server sends it to the players.
 * Swedish: the coin names are now singular (Enkrona, Femkrona, Tiokrona, Tjugokrona, Hundrakrona)
 
