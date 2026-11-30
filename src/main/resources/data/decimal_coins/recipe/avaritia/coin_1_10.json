@@ -1,0 +1,29 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "avaritia"
+    },
+    {
+      "type": "neoforge:registered",
+      "value": "avaritia:sculk_crafting_table"
+    }
+  ],
+  "type": "avaritia:shapeless_table",
+  "ingredients": [
+    "decimal_coins:coin_1",
+    "decimal_coins:coin_1",
+    "decimal_coins:coin_1",
+    "decimal_coins:coin_1",
+    "decimal_coins:coin_1",
+    "decimal_coins:coin_1",
+    "decimal_coins:coin_1",
+    "decimal_coins:coin_1",
+    "decimal_coins:coin_1",
+    "decimal_coins:coin_1"
+  ],
+  "result": {
+    "id": "decimal_coins:coin_10",
+    "count": 1
+  }
+}

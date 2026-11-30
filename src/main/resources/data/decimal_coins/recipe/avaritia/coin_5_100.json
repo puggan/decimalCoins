@@ -1,0 +1,39 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "avaritia"
+    },
+    {
+      "type": "neoforge:registered",
+      "value": "avaritia:sculk_crafting_table"
+    }
+  ],
+  "type": "avaritia:shapeless_table",
+  "ingredients": [
+    "decimal_coins:coin_5",
+    "decimal_coins:coin_5",
+    "decimal_coins:coin_5",
+    "decimal_coins:coin_5",
+    "decimal_coins:coin_5",
+    "decimal_coins:coin_5",
+    "decimal_coins:coin_5",
+    "decimal_coins:coin_5",
+    "decimal_coins:coin_5",
+    "decimal_coins:coin_5",
+    "decimal_coins:coin_5",
+    "decimal_coins:coin_5",
+    "decimal_coins:coin_5",
+    "decimal_coins:coin_5",
+    "decimal_coins:coin_5",
+    "decimal_coins:coin_5",
+    "decimal_coins:coin_5",
+    "decimal_coins:coin_5",
+    "decimal_coins:coin_5",
+    "decimal_coins:coin_5"
+  ],
+  "result": {
+    "id": "decimal_coins:coin_100",
+    "count": 1
+  }
+}
