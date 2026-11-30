@@ -1,6 +1,20 @@
 {
-    "parent": "decimal_coins:item/coin_1",
+    "parent": "decimal_coins:item/coin",
     "textures": {
         "layer0": "decimal_coins:item/coin_20"
-    }
+    },
+    "overrides": [
+        {
+            "predicate": {
+                "decimal_coins:theme": 0.5
+            },
+            "model": "decimal_coins:item/coin_20_blank"
+        },
+        {
+            "predicate": {
+                "decimal_coins:theme": 1.0
+            },
+            "model": "decimal_coins:item/coin_20_roman"
+        }
+    ]
 }

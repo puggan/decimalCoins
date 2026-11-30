@@ -1,0 +1,56 @@
+{
+  "fabric:load_conditions": [
+    {
+      "condition": "fabric:all_mods_loaded",
+      "values": [
+        "avaritia"
+      ]
+    },
+    {
+      "condition": "fabric:not",
+      "value": {
+        "condition": "fabric:registry_contains",
+        "values": [
+          "avaritia:sculk_crafting_table"
+        ]
+      }
+    }
+  ],
+  "type": "avaritia:extreme_shapeless",
+  "ingredients": [
+    {
+      "item": "decimal_coins:coin_10"
+    },
+    {
+      "item": "decimal_coins:coin_10"
+    },
+    {
+      "item": "decimal_coins:coin_10"
+    },
+    {
+      "item": "decimal_coins:coin_10"
+    },
+    {
+      "item": "decimal_coins:coin_10"
+    },
+    {
+      "item": "decimal_coins:coin_10"
+    },
+    {
+      "item": "decimal_coins:coin_10"
+    },
+    {
+      "item": "decimal_coins:coin_10"
+    },
+    {
+      "item": "decimal_coins:coin_10"
+    },
+    {
+      "item": "decimal_coins:coin_10"
+    }
+  ],
+  "result": {
+    "id": "decimal_coins:coin_100",
+    "count": 1
+  }
+}

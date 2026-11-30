@@ -1,0 +1,18 @@
+{
+  "fabric:load_conditions": [
+    {
+      "condition": "decimal_coins:split_recipes"
+    }
+  ],
+  "type": "minecraft:crafting_shapeless",
+  "group": "decimal_coins:coins",
+  "ingredients": [
+    {
+      "item": "decimal_coins:coin_100"
+    }
+  ],
+  "result": {
+    "id": "decimal_coins:coin_5",
+    "count": 20
+  }
+}
