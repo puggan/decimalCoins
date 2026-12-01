@@ -3,6 +3,7 @@
 ## v1.4.0
 * New setting split_recipes, for five more ways to split a coin: 10 into 10 one-coins, 20 into 20 one-coins, 20 into 4 five-coins, 100 into 20 five-coins and 100 into 10 ten-coins. They share their input with the normal splits: a mod that lets you choose between recipes, like Polymorph, lets you pick which one you get. NEVER, ALWAYS, or IF_POLYMORPH (the default: only when Polymorph is installed). In config/decimal_coins-common.toml.
 * Swedish: the coin names are now singular (Enkrona, Femkrona, Tiokrona, Tjugokrona, Hundrakrona)
+* Fix an error when leaving a world (the coin model setting was read while its config unloaded)
 
 ## v1.3.0
 * Lowering stack size from 100 to 50 (Issue #3)

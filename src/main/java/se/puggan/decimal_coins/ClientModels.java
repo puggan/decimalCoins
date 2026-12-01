@@ -22,6 +22,8 @@ public class ClientModels {
     public static void register(IEventBus modEventBus) {
         modEventBus.addListener(ClientModels::registerModels);
         modEventBus.addListener(ClientModels::configLoaded);
+        modEventBus.addListener(ClientModels::configReloaded);
+        modEventBus.addListener(ClientModels::configUnloaded);
     }
 
     /** The blank and roman models are not referenced by any item, so they must be loaded explicitly. */
@@ -51,9 +53,22 @@ public class ClientModels {
         }
     }
 
-    static void configLoaded(ModConfigEvent event) {
+    static void configLoaded(ModConfigEvent.Loading event) {
         if (event.getConfig().getSpec() == ServerConfig.SPEC) {
             setModelTheme(ServerConfig.modeConfig.get());
+        }
+    }
+
+    static void configReloaded(ModConfigEvent.Reloading event) {
+        if (event.getConfig().getSpec() == ServerConfig.SPEC) {
+            setModelTheme(ServerConfig.modeConfig.get());
+        }
+    }
+
+    /** Leaving a world: back to the default models. The config can't be read while it unloads. */
+    static void configUnloaded(ModConfigEvent.Unloading event) {
+        if (event.getConfig().getSpec() == ServerConfig.SPEC) {
+            setModelTheme(ServerConfig.ARABIC);
         }
     }
 }
