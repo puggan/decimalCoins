@@ -21,6 +21,9 @@
 	"entrypoints": {
 		"main": [
 			"se.puggan.decimal_coins.DecimalCoins"
+		],
+		"client": [
+			"se.puggan.decimal_coins.DecimalCoinsClient"
 		]
 	},
 	"mixins": [
